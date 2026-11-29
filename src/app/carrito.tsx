@@ -36,46 +36,49 @@ function CartProduct({ item }: { item: CartItem }) {
 
     return (
         <View style={styles.productCard}>
-            <View style={styles.imageContainer}>
-                <Image
-                    source={productImages[item.image]}
-                    style={styles.image}
-                    resizeMode="contain"
-                />
-            </View>
-
-            <View style={styles.productDetails}>
-                <View style={styles.productHeader}>
-                    <Text style={styles.productName} numberOfLines={1}>{item.name}</Text>
-                    <TouchableOpacity
-                        style={styles.deleteButton}
-                        onPress={confirmDelete}>
-                        <Text style={styles.deleteIcon}>✕</Text>
-                    </TouchableOpacity>
+            <View style={styles.productInnerCard}>
+                <View style={styles.imageContainer}>
+                    <Image
+                        source={productImages[item.image]}
+                        style={styles.image}
+                        resizeMode="contain"
+                    />
                 </View>
 
-                <Text style={styles.productPrice}>{item.price.toFixed(2)} €</Text>
-
-                <View style={styles.productBottomRow}>
-                    <View style={styles.quantityContainer}>
+                <View style={styles.productDetails}>
+                    <View style={styles.productHeader}>
+                        <Text style={styles.productName} numberOfLines={1}>{item.name}</Text>
                         <TouchableOpacity
-                            style={styles.quantityButton}
-                            onPress={() => removeFromCart(item.id)}>
-
-                            <Text style={styles.quantityButtonText}> - </Text>
-                        </TouchableOpacity>
-                        <Text style={styles.quantityText}>{item.quantity}</Text>
-                        <TouchableOpacity
-                            style={styles.quantityButton}
-                            onPress={() => addToCart(item)}>
-
-                            <Text style={styles.quantityButtonText}> + </Text>
-
+                            style={styles.deleteButton}
+                            onPress={confirmDelete}>
+                            <Text style={styles.deleteIcon}>✕</Text>
                         </TouchableOpacity>
                     </View>
-                    <Text style={styles.subtotalText}>{subtotal.toFixed(2)}€</Text>
+
+                    <Text style={styles.productPrice}>{item.price.toFixed(2)} €</Text>
+
+                    <View style={styles.productBottomRow}>
+                        <View style={styles.quantityContainer}>
+                            <TouchableOpacity
+                                style={styles.quantityButton}
+                                onPress={() => removeFromCart(item.id)}>
+
+                                <Text style={styles.quantityButtonText}> - </Text>
+                            </TouchableOpacity>
+                            <Text style={styles.quantityText}>{item.quantity}</Text>
+                            <TouchableOpacity
+                                style={styles.quantityButton}
+                                onPress={() => addToCart(item)}>
+
+                                <Text style={styles.quantityButtonText}> + </Text>
+
+                            </TouchableOpacity>
+                        </View>
+                        <Text style={styles.subtotalText}>{subtotal.toFixed(2)}€</Text>
+                    </View>
                 </View>
             </View>
+
         </View>
     );
 }
@@ -112,14 +115,15 @@ export default function CartPage() {
 
                 {cart.length === 0 ? (
                     <View style={styles.emptyCart}>
-                        <Text style={styles.emptyTitle}>Tu cesta está vacía</Text>
-                        <TouchableOpacity
-                            style={styles.catalogButton}
-                            onPress={() => router.push("/catalog" as any)}
-                        >
-                            <Text style={styles.catalogButtonText}>Ir al catálogo</Text>
-                        </TouchableOpacity>
-
+                        <View style={styles.emptyInnerCard}>
+                            <Text style={styles.emptyTitle}>Tu cesta está vacía</Text>
+                            <TouchableOpacity
+                                style={styles.catalogButton}
+                                onPress={() => router.push("/catalog" as any)}
+                            >
+                                <Text style={styles.catalogButtonText}>Ir al catálogo</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 ) : (
                     <>
@@ -129,25 +133,27 @@ export default function CartPage() {
                             ))}
                         </View>
                         <View style={styles.summary}>
-                            <Text style={styles.summaryTitle}>Resumen del pedido</Text>
+                            <View style={styles.summaryInnerCard}>
+                                <Text style={styles.summaryTitle}>Resumen del pedido</Text>
 
-                            <View style={styles.separator} />
+                                <View style={styles.separator} />
 
-                            <View style={styles.summaryRow}>
-                                <Text style={styles.itemCount}>Articulos ({getTotalItems()})</Text>
-                                <Text style={styles.itemCountValue}>{getTotalPrice().toFixed(2)} €</Text>
+                                <View style={styles.summaryRow}>
+                                    <Text style={styles.itemCount}>Articulos ({getTotalItems()})</Text>
+                                    <Text style={styles.itemCountValue}>{getTotalPrice().toFixed(2)} €</Text>
+                                </View>
+
+                                <View style={styles.totalRow}>
+                                    <Text style={styles.totalLabel}>Total</Text>
+                                    <Text style={styles.totalPrice}>{getTotalPrice().toFixed(2)} €</Text>
+                                </View>
+                                <TouchableOpacity
+                                    style={styles.checkoutButton}
+                                    onPress={finishPurchase}
+                                >
+                                    <Text style={styles.checkoutButtonText}>Finalizar compra</Text>
+                                </TouchableOpacity>
                             </View>
-
-                            <View style={styles.totalRow}>
-                                <Text style={styles.totalLabel}>Total</Text>
-                                <Text style={styles.totalPrice}>{getTotalPrice().toFixed(2)} €</Text>
-                            </View>
-                            <TouchableOpacity
-                                style={styles.checkoutButton}
-                                onPress={finishPurchase}
-                            >
-                                <Text style={styles.checkoutButtonText}>Finalizar compra</Text>
-                            </TouchableOpacity>
                         </View>
 
 
@@ -178,12 +184,27 @@ const styles = StyleSheet.create({
         padding: 16,
         gap: 16,
     },
+    productInnerCard: {
+        width: "100%",
+        backgroundColor: "#1E293B",
+        borderColor: "rgba(226, 232, 240, 0.45)",
+        borderWidth: 1,
+        borderRadius: 12,
+        padding: 12,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 16,
+        experimental_backgroundImage: "radial-gradient(circle at 20% 50%, #3B4D6B 0%, #1E293B 60%, #0F172A 100%)",
+
+    },
     imageContainer: {
         width: 80,
         height: 80,
-        backgroundColor: "#1E293B",
-        borderRadius: 8,
-        padding: 4,
+        backgroundColor: "rgba(15, 23, 42, 0.65)",
+        borderRadius: 40,
+        borderWidth: 1.5,
+        borderColor: "rgba(56, 189, 248, 0.4)",
+        padding: 8,
         justifyContent: "center",
         alignItems: "center",
     },
@@ -211,11 +232,23 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: "#0F1A24",
-        borderColor: "#2DD4BF",
+        borderColor: "#38BDF8",
         borderWidth: 1,
         borderRadius: 16,
+        padding: 4,
+        gap: 8,
+    },
+    emptyInnerCard: {
+        width: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#1E293B",
+        borderColor: "rgba(226, 232, 240, 0.45)",
+        borderWidth: 1,
+        borderRadius: 12,
         padding: 24,
         gap: 8,
+        experimental_backgroundImage: "radial-gradient(circle at 50% 25%, #3B4D6B 0%, #1E293B 55%, #0F172A 100%)",
     },
     emptyTitle: {
         color: "#F8FAFC",
@@ -228,25 +261,32 @@ const styles = StyleSheet.create({
         fontSize: 64
     },
     catalogButton: {
-        backgroundColor: "#2DD4BF",
+        backgroundColor: "#0D9488",
+        borderColor: "#7DD3FC",
         paddingHorizontal: 24,
+        borderWidth: 1.5,
         paddingVertical: 12,
-        borderRadius: 8,
-        marginTop: 8
+        borderRadius: 20,
+        marginTop: 8,
+        experimental_backgroundImage: "linear-gradient(180deg, #5EEAD4 0%, #0D9488 55%, #115E59 100%)",
     },
     catalogButtonText: {
-        color: "#0F172A",
+        color: "#ffffff",
         fontWeight: "bold",
         fontSize: 16,
 
     },
     productCard: {
-        backgroundColor: "#0F1A24",
-        borderColor: "#1E293B",
-        borderWidth: 1,
-        borderRadius: 12,
+        backgroundColor: "#0F172A",
+        borderColor: "#38BDF8",
+        borderWidth: 1.5,
+        borderRadius: 16,
         padding: 12,
         marginBottom: 10,
+        shadowColor: "#000000",
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.7,
+        shadowRadius: 10,
         flexDirection: "row",
         alignItems: "center",
         gap: 16,
@@ -301,12 +341,26 @@ const styles = StyleSheet.create({
     },
     summary: {
         backgroundColor: "#0F1A24",
-        borderColor: "#1E293B",
+        borderColor: "#38BDF8",
+        borderWidth: 1,
+        borderRadius: 16,
+        padding: 4,
+        gap: 16,
+        marginTop: 8,
+        shadowColor: "#000000",
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.75,
+        shadowRadius: 12,
+    },
+    summaryInnerCard: {
+        width: "100%",
+        backgroundColor: "#1E293B",
+        borderColor: "rgba(226, 232, 240, 0.45)",
         borderWidth: 1,
         borderRadius: 12,
         padding: 20,
         gap: 16,
-        marginTop: 8,
+        experimental_backgroundImage: "radial-gradient(circle at 50% 25%, #3B4D6B 0%, #1E293B 55%, #0F172A 100%)",
     },
     summaryTitle: {
         color: "#F8FAFC",
@@ -349,13 +403,17 @@ const styles = StyleSheet.create({
     },
     checkoutButton: {
         alignItems: "center",
-        backgroundColor: "#2DD4BF",
-        borderRadius: 8,
+        backgroundColor: "#0D9488",
+        borderRadius: 22,
         padding: 16,
         marginTop: 8,
+        borderColor: "#7DD3FC",
+        borderWidth: 1.5,
+        experimental_backgroundImage: "linear-gradient(180deg, #5EEAD4 0%, #0D9488 55%, #115E59 100%)",
+
     },
     checkoutButtonText: {
-        color: "#0F172A",
+        color: "#ffffff",
         fontWeight: "bold",
         fontSize: 16,
         textTransform: "uppercase",
