@@ -1,11 +1,10 @@
-import React from "react";
-import { ScrollView, StyleSheet, Text, View, Image, TouchableOpacity, useWindowDimensions } from "react-native";
-import { SafeAreaView, } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
-import productImages from "../../Components/productImages";
-import productsData from "../../Data/Products.json";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from "react-native";
+import { SafeAreaView, } from "react-native-safe-area-context";
 import Button from "../../Components/button";
 import { useCart } from "../../Components/cartComponent";
+import productImages from "../../Components/productImages";
+import productsData from "../../Data/Products.json";
 
 
 export default function ProductDetailScreen() {
@@ -40,61 +39,64 @@ export default function ProductDetailScreen() {
                     <Text style={styles.backButtonText}>← Volver al catálogo</Text>
                 </TouchableOpacity>
                 <View style={[styles.card, isDesktop && styles.cardDesktop]}>
-                    <View style={[styles.imageWrapper, isDesktop && styles.imageWrapperDesktop]}>
-                        <Image
-                            source={productImages[product.image]}
-                            style={styles.productImage}
-                            resizeMode="contain"
-                        />
-                    </View>
-
-                    <View style={[styles.infoWrapper, isDesktop && styles.infoWrapperDesktop]}>
-                        <Text style={styles.category}>{product.category.toUpperCase()}</Text>
-                        <Text style={styles.title}>{product.name}</Text>
-                        <Text style={styles.price}>{product.price.toFixed(2)} €</Text>
-
-                        <View style={styles.stockBadge}>
-                            <Text style={styles.stockText}>Disponibles: {product.stock} unidades</Text>
+                    <View style={[styles.innerCard, isDesktop && styles.innerCardDesktop]}>
+                        <View style={[styles.imageWrapper, isDesktop && styles.imageWrapperDesktop]}>
+                            <Image
+                                source={productImages[product.image]}
+                                style={styles.productImage}
+                                resizeMode="contain"
+                            />
                         </View>
 
-                        <Text style={styles.descriptionTitle}>Descripción</Text>
-                        <Text style={styles.description}>{product.description}</Text>
+                        <View style={[styles.infoWrapper, isDesktop && styles.infoWrapperDesktop]}>
+                            <Text style={styles.category}>{product.category.toUpperCase()}</Text>
+                            <Text style={styles.title}>{product.name}</Text>
+                            <Text style={styles.price}>{product.price.toFixed(2)} €</Text>
 
-                        <View style={styles.cartActionsContainer}>
-                            {quantity === 0 ? (
-                                <TouchableOpacity
-                                    style={styles.addCartBtn}
-                                    onPress={() => addToCart(product)}
-                                    activeOpacity={0.8}
-                                >
-                                    <Text style={styles.addCartBtnText}>Añadir al carrito</Text>
-                                </TouchableOpacity>
-                            ) : (
-                                <View style={styles.quantityControlsWrapper}>
-                                    <View style={styles.inCartStatus}>
-                                        <Text style={styles.inCartStatusText}>
-                                            En el carrito ({quantity})
-                                        </Text>
+                            <View style={styles.stockBadge}>
+                                <Text style={styles.stockText}>Disponibles: {product.stock} unidades</Text>
+                            </View>
+
+                            <Text style={styles.descriptionTitle}>Descripción</Text>
+                            <Text style={styles.description}>{product.description}</Text>
+
+                            <View style={styles.cartActionsContainer}>
+                                {quantity === 0 ? (
+                                    <TouchableOpacity
+                                        style={styles.addCartBtn}
+                                        onPress={() => addToCart(product)}
+                                        activeOpacity={0.8}
+                                    >
+                                        <Text style={styles.addCartBtnText}>Añadir al carrito</Text>
+                                    </TouchableOpacity>
+                                ) : (
+                                    <View style={styles.quantityControlsWrapper}>
+                                        <View style={styles.inCartStatus}>
+                                            <Text style={styles.inCartStatusText}>
+                                                En el carrito ({quantity})
+                                            </Text>
+                                        </View>
+                                        <View style={styles.quantityContainer}>
+                                            <TouchableOpacity
+                                                style={styles.qtyBtn}
+                                                onPress={() => removeFromCart(product.id)}
+                                                activeOpacity={0.7}
+                                            >
+                                                <Text style={styles.qtyBtnText}>-</Text>
+                                            </TouchableOpacity>
+                                            <Text style={styles.qtyText}>{quantity}</Text>
+                                            <TouchableOpacity
+                                                style={styles.qtyBtn}
+                                                onPress={() => addToCart(product)}
+                                                activeOpacity={0.7}
+                                            >
+                                                <Text style={styles.qtyBtnText}>+</Text>
+                                            </TouchableOpacity>
+                                        </View>
                                     </View>
-                                    <View style={styles.quantityContainer}>
-                                        <TouchableOpacity
-                                            style={styles.qtyBtn}
-                                            onPress={() => removeFromCart(product.id)}
-                                            activeOpacity={0.7}
-                                        >
-                                            <Text style={styles.qtyBtnText}>-</Text>
-                                        </TouchableOpacity>
-                                        <Text style={styles.qtyText}>{quantity}</Text>
-                                        <TouchableOpacity
-                                            style={styles.qtyBtn}
-                                            onPress={() => addToCart(product)}
-                                            activeOpacity={0.7}
-                                        >
-                                            <Text style={styles.qtyBtnText}>+</Text>
-                                        </TouchableOpacity>
-                                    </View>
-                                </View>
-                            )}
+                                )}
+                            </View>
+
                         </View>
 
                     </View>
@@ -113,15 +115,16 @@ const styles = StyleSheet.create({
         padding: 16,
         alignItems: "center",
     },
+
     backButton: {
         alignSelf: "flex-start",
         marginBottom: 16,
         paddingVertical: 8,
         paddingHorizontal: 12,
-        backgroundColor: "#1E293B",
-        borderRadius: 8,
+        backgroundColor: "#0F172A",
+        borderRadius: 20,
         borderWidth: 1,
-        borderColor: "#334155",
+        borderColor: "#38BDF8",
     },
     backButtonText: {
         color: "#2DD4BF",
@@ -142,11 +145,15 @@ const styles = StyleSheet.create({
     },
     card: {
         width: "100%",
-        backgroundColor: "#0F1A24",
+        backgroundColor: "#0F172A",
         borderRadius: 16,
-        borderWidth: 1,
-        borderColor: "#1E293B",
-        padding: 16,
+        borderWidth: 1.5,
+        borderColor: "#38BDF8",
+        padding: 4,
+        shadowColor: "#000000",
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.75,
+        shadowRadius: 12,
         gap: 20,
     },
     cardDesktop: {
@@ -154,6 +161,22 @@ const styles = StyleSheet.create({
         maxWidth: 900,
         padding: 32,
         alignItems: "flex-start",
+    },
+    innerCard: {
+        width: "100%",
+        backgroundColor: "#1E293B",
+        borderColor: "rgba(226, 232, 240, 0.45)",
+        borderWidth: 1,
+        borderRadius: 12,
+        padding: 16,
+        gap: 20,
+        // @ts-ignore
+        experimental_backgroundImage: "radial-gradient(circle at 50% 25%, #3B4D6B 0%, #1E293B 55%, #0F172A 100%)",
+    },
+    innerCardDesktop: {
+        flexDirection: "row",
+        padding: 32,
+        alignItems: "center",
     },
     imageWrapper: {
         width: "100%",
@@ -192,9 +215,9 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
     },
     price: {
-        color: "#F59E0B",
+        color: "#FBBF24",
         fontSize: 26,
-        fontWeight: "bold",
+        fontWeight: "800",
     },
     stockBadge: {
         alignSelf: "flex-start",
@@ -225,14 +248,17 @@ const styles = StyleSheet.create({
         width: "100%",
     },
     addCartBtn: {
-        backgroundColor: "#2DD4BF",
+        backgroundColor: "#0D9488",
+        borderColor: "#7DD3FC",
+        borderWidth: 1.5,
         paddingVertical: 14,
-        borderRadius: 8,
+        borderRadius: 22,
         alignItems: "center",
         justifyContent: "center",
+        experimental_backgroundImage: "linear-gradient(180deg, #5EEAD4 0%, #0D9488 55%, #115E59 100%)",
     },
     addCartBtnText: {
-        color: "#0F172A",
+        color: "#FFFFFF",
         fontSize: 16,
         fontWeight: "bold",
     },
@@ -254,22 +280,24 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: "#0A0F17",
-        borderRadius: 8,
+        backgroundColor: "rgba(15, 23, 42, 0.85)",
+        borderRadius: 20,
         borderWidth: 1,
-        borderColor: "#2DD4BF",
+        borderColor: "#38BDF8",
         padding: 6,
     },
     qtyBtn: {
-        backgroundColor: "#2DD4BF",
+        backgroundColor: "#0D9488",
+        borderColor: "#7DD3FC",
+        borderWidth: 1,
         width: 36,
         height: 36,
-        borderRadius: 6,
+        borderRadius: 18,
         alignItems: "center",
         justifyContent: "center",
     },
     qtyBtnText: {
-        color: "#0F172A",
+        color: "#FFFFFF",
         fontSize: 20,
         fontWeight: "bold",
     },
