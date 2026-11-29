@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useState } from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
+import React, { createContext, useContext, useState } from "react";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 
 export interface CartItem {
@@ -113,7 +113,7 @@ export function CartButton() {
             accessibilityRole="button"
             accessibilityLabel="Abrir carrito"
         >
-            <MaterialIcons name="shopping-cart" size={14} color="#0F172A" />
+            <MaterialIcons name="shopping-cart" size={14} color="#ffffff" />
             <Text style={[styles.cartButtonText, hasItems && styles.cartButtonTextActive]}>
                 {getTotalItems()} uds · {getTotalPrice()} €
             </Text>
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
         boxShadow: "0px 4px 8px rgba(45, 212, 191, 0.25)",
     },
     cartButtonText: {
-        color: "#0F172A",
+        color: "#ffffff",
         fontWeight: "bold",
         fontSize: 11,
     },
