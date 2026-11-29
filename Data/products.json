@@ -15,7 +15,7 @@
     "category": "municion",
     "description": "nueces especiales que pueden ser lanzadas contra enemigos para aturdirlos temporalmente.",
     "stock": 30,
-    "image": "nuez deku.webp"
+    "image": "nuez deku.png"
   },
   {
     "id": 3,
@@ -42,7 +42,7 @@
     "category": "equipo",
     "description": "Un escudo ligero hecho de madera. Proporciona protección básica y es especialmente útil durante las etapas iniciales de una aventura.",
     "stock": 10,
-    "image": "escudo deku.webp"
+    "image": "escudo deku.png"
   },
   {
     "id": 6,
@@ -51,7 +51,7 @@
     "category": "equipo",
     "description": "Un escudo resistente utilizado por los soldados de Hyrule. Proporciona una protección mayor que el Escudo deku.",
     "stock": 8,
-    "image": "escudo hyliano.webp"
+    "image": "escudo hyliano.png"
   },
   {
     "id": 7,
@@ -69,7 +69,7 @@
     "category": "curativos",
     "description": "Una pocion que restaura el poder magico del usuario, permitiendo usar habilidades y objetos magicos.",
     "stock": 20,
-    "image": "pocion verde.webp"
+    "image": "pocion verde.png"
   },
   {
     "id": 9,
