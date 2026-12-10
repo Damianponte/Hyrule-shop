@@ -1,6 +1,4 @@
-import { useAudioPlayer } from 'expo-audio';
 import { Stack, router } from "expo-router";
-import { useEffect } from 'react';
 import { Image, Linking, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../Components/button";
