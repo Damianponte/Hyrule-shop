@@ -170,8 +170,6 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         padding: 16,
         gap: 20,
-        // @ts-ignore
-        experimental_backgroundImage: "radial-gradient(circle at 50% 25%, #3B4D6B 0%, #1E293B 55%, #0F172A 100%)",
     },
     innerCardDesktop: {
         flexDirection: "row",
@@ -255,7 +253,7 @@ const styles = StyleSheet.create({
         borderRadius: 22,
         alignItems: "center",
         justifyContent: "center",
-        experimental_backgroundImage: "linear-gradient(180deg, #5EEAD4 0%, #0D9488 55%, #115E59 100%)",
+
     },
     addCartBtnText: {
         color: "#FFFFFF",
